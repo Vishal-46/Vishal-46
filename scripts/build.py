@@ -2,7 +2,7 @@
 
     python scripts/build.py              # writes assets/**/*.svg
 
-scenes.py holds the animated and data-driven images, art.py the static ones.
+scenes.py does the drawing.
 The bounty is contributions in the last 12 months x 10,000 berries. Uses
 GITHUB_TOKEN when set, otherwise the public API and contributions page.
 """
@@ -15,7 +15,6 @@ import sys
 import urllib.request
 from pathlib import Path
 
-import art
 import scenes
 
 USER = "Vishal-46"
@@ -74,15 +73,7 @@ def main():
     commits = fetch_commits(repos)
     total = sum(c for _, c in cal)
 
-    art.build(OUT)
-    for name, image in (
-        ("hero", scenes.hero()),
-        ("wanted", scenes.wanted(total * BERRIES_PER_CONTRIBUTION)),
-        ("stats", scenes.stats(cal, repos, followers)),
-        ("unicode", scenes.unicode_lab()),
-        ("log", scenes.captains_log(commits)),
-    ):
-        (OUT / f"{name}.svg").write_text(image, encoding="utf-8")
+    scenes.build(OUT, cal, repos, followers, commits, total * BERRIES_PER_CONTRIBUTION)
     print(f"{total} contributions, {len(repos)} repos, {len(commits)} commits read")
 
 
