@@ -168,7 +168,7 @@ def quote():
          f'<circle cx="560" cy="84" r="28" fill="{PAPER}"/>',
          f'<path d="M0 190h840v46q0 4 -4 4h-832q-4 0 -4 -4z" fill="{SEA}"/>',
          waves([(40, 214), (180, 222), (330, 210), (480, 224), (780, 214)]),
-         ship(690, 200, 1.25, hull="#0f1d24"),
+         f'<style>.s{{animation:s 5s ease-in-out infinite alternate;transform-origin:690px 200px}}@keyframes s{{from{{transform:rotate(-3deg)}}to{{transform:rotate(3deg)}}}}@media(prefers-reduced-motion:reduce){{.s{{animation:none}}}}</style><g class="s">{ship(690, 200, 1.25, hull="#0f1d24")}</g>',
          t(48, 100, "He who has a why to live", 32, PAPER, True),
          t(48, 140, "can bear almost any how.", 32, PAPER, True),
          t(48, 172, "Friedrich Nietzsche", 18, STRAW, font=SANS)]

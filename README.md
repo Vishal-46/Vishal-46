@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="assets/wanted.svg" width="100%" alt="Wanted poster: a figure in a straw hat looking out to sea. Vishal N, dead or debugging, with a bounty in berries.">
-</p>
+<img src="assets/hero.svg" width="100%" alt="A ship with a straw hat on its sail, at sunset. Vishal N, B.Tech AI and Data Science, from Kanyakumari, where three seas meet.">
 
 <p align="center">
   <a href="https://vishal-46.github.io/Vishal-Portfolio/">Portfolio</a> ·
@@ -9,15 +7,27 @@
   <a href="https://x.com/Vishal2446">X</a>
 </p>
 
-I'm Vishal, a final-year B.Tech student in AI & Data Science, with honors in Data Centred Technologies and Cloud Computing. I turn data into dashboards and models, then stress-test language models to see where they break.
+Final-year student with honors in Data Centred Technologies and Cloud Computing. I build data pipelines and dashboards, train models, and then poke at LLMs to find out where they break. My hometown is where three seas meet, so the pirate thing was never really a choice.
 
-### The voyage
+### Know your pirate
 
-<img src="assets/voyage.svg" width="100%" alt="Sea chart of my experience: StudAI, UI/UX and AI intern, 2025. Toastmasters, VP Education, 2025 to 2026. Scopio, co-founder and COO, 2025 to 2026. Now: LLM research on NFC vs NFD. Next: master's research proposal.">
+<img src="assets/wanted.svg" width="100%" alt="Wanted poster and character sheet. Devil Fruit: Data-Data Fruit. Observation Haki: LLM evaluation. Armament Haki: data pipelines. Conqueror's Haki: public speaking at Toastmasters. Weakness: kanji and books.">
 
-- **Researching:** whether LLMs treat が the same when it's stored whole (NFC) or in parts (NFD). I'm testing standard and byte-level models on Tamil and Japanese. Not published yet.
-- **Studying:** model optimization and evaluation, for my master's proposal. Also Japanese, where the kanji are winning.
-- **Scopio:** I ran operations for a team of 10 and built the backend too. Small ships don't have spare crew. We closed in 2026.
+### Same letter, different bytes
+
+These pairs look identical to you. To a language model, the second one can be a completely different input. So I tested mT5, umT5 and ByT5 on Tamil and Japanese to see if they'd notice.
+
+<img src="assets/unicode.svg" width="100%" alt="The same letter stored two ways. The Japanese letter ga takes 3 bytes in NFC and 6 in NFD. The Tamil letter ko takes 6 bytes in NFC and 9 in NFD.">
+
+Most of them did. mT5 with its original tokenizer quietly repairs the text first. In every other setup, switching to NFD made a topic classifier change its answer on **12–19%** of the affected sentences. The one clear accuracy hit was ByT5 on Japanese, down from **80.9% to 70.6%**, without changing a single visible letter.
+
+The fix is one line: `unicodedata.normalize("NFC", text)`. **[Read the full study →](https://github.com/Vishal-46/Normalization-on-LLMs)**
+
+### A year at sea
+
+<img src="assets/stats.svg" width="100%" alt="My GitHub stats for the last 12 months: contributions, streaks, a square for every day, busiest weekdays and main languages. Rebuilt daily.">
+
+<img src="assets/log.svg" width="100%" alt="Captain's log: my five latest commits across public repos. Rebuilt daily.">
 
 ### Bounties collected
 
@@ -30,6 +40,23 @@ I'm Vishal, a final-year B.Tech student in AI & Data Science, with honors in Dat
   <a href="https://github.com/Vishal-46/StudioNotebook"><img src="assets/projects/studio-notebook.svg" width="49%" alt="Studio Notebook: sketches and notes for people who design spaces, built with FastAPI and SQLAlchemy"></a>
 </p>
 
+### The voyage
+
+<img src="assets/voyage.svg" width="100%" alt="Sea chart of my experience: StudAI, UI/UX and AI intern, 2025. Toastmasters, VP Education, 2025 to 2026. Scopio, co-founder and COO, 2025 to 2026. Now: LLM research on NFC vs NFD. Next: master's research proposal.">
+
+<details>
+<summary><b>Open the treasure chest</b></summary>
+<br>
+
+- **The ship that sailed and docked.** At Scopio, our EdTech startup, I ran operations for a team of 10 and built the backend and database. We reached 350 students and institutions before closing in 2026.
+- **The bin that sorts your trash.** Our team built a sensor-based waste bin with Arduino for the Smart India Hackathon and won a seed grant from the college.
+- **The crew I look after.** I'm IT lead at Byte-Bash-Blitz, a student tech community of 54.
+- **The treasure I guarded.** I was Treasurer at Toastmasters while also being VP Education. All the gold was accounted for.
+- **The next island.** I'm studying model optimization and evaluation, and writing a research proposal for my master's thesis.
+- **The side quest.** I make 3D scenes in Blender.
+
+</details>
+
 ### In the hold
 
 <img src="assets/skills.svg" width="100%" alt="Skills. LLMs: evaluation, RAG, fine-tuning, LangChain. Machine learning: PyTorch, TensorFlow, scikit-learn, neural networks. Data: Python, SQL, PySpark, Kafka, Pandas, Plotly, Power BI. Backend: FastAPI, Node.js, PostgreSQL, Docker.">
@@ -40,4 +67,4 @@ Usually reading, and usually Nietzsche.
 
 <img src="assets/quote.svg" width="100%" alt="He who has a why to live can bear almost any how. Friedrich Nietzsche">
 
-<sub>The bounty on the poster is real: my GitHub contributions from the last 12 months × 10,000 berries, <a href="scripts/build.py">recounted every morning</a>.</sub>
+<sub>Every image is drawn by <a href="scripts/">scripts in this repo</a>. The stats and log use live GitHub data and refresh every morning. The bounty is my last 12 months of contributions × 10,000 berries.</sub>
