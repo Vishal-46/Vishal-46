@@ -1,8 +1,8 @@
 """Every image on the profile README, as self-contained SVG.
 
 Artwork in prints/ is public domain: Utagawa Kuniyoshi (ship, straw hat,
-strategist) and Utagawa Hiroshige (whirlpools). Lettering: Bangers and Rye,
-both SIL Open Font License.
+strategist, swordsman) and Utagawa Hiroshige (whirlpools). Lettering:
+Bangers, Rye and Noto Serif CJK, all SIL Open Font License.
 """
 
 import base64
@@ -77,10 +77,12 @@ def hero():
     n = len(LINES)
     css = (f".sea{{animation:sea 9s ease-in-out infinite alternate;transform-origin:300px 330px}}"
            f"@keyframes sea{{from{{transform:scale(1.07) rotate(-1.3deg)}}to{{transform:scale(1.07) rotate(1.1deg) translateY(-7px)}}}}"
+           f".rain{{animation:rain .9s linear infinite}}@keyframes rain{{to{{transform:translate(-40px,120px)}}}}"
            f".l{{opacity:0;animation:l {n*4}s infinite}}.l0{{opacity:1}}"
            f"@keyframes l{{0%{{opacity:0}}2%,{100/n-2:.0f}%{{opacity:1}}{100/n:.0f}%,100%{{opacity:0}}}}")
     o = [f'<rect width="840" height="450" fill="{NAVY}"/><g class="sea">{print_("ship", 0, 0, 840, 398)}</g>',
          f'<linearGradient id="g"><stop offset=".5" stop-color="{INK}" stop-opacity="0"/><stop offset=".8" stop-color="{INK}" stop-opacity=".6"/></linearGradient><rect width="840" height="398" fill="url(#g)"/>',
+         f'<g class="rain"><path d="{"".join(f"M{(i*97)%900} {(i*53)%120-120+row*120}l-9 27" for row in range(5) for i in range(16))}" stroke="{PAPER}" stroke-width="1.500" opacity=".38"/></g>',
          '<g transform="rotate(-4 650 150)">', comic(659, 151, "VISHAL N", 104, RED, "middle", 14), comic(654, 145, "VISHAL N", 104, PAPER, "middle", 5),
          "</g>", comic(654, 206, "AI &amp; Data Science student", 30, GOLD, "middle", 7),
          comic(654, 240, "from Kanyakumari, where three seas meet", 20, PAPER, "middle", 6),
@@ -100,20 +102,23 @@ SHEET = [
 
 
 def wanted(bounty):
-    o = [f'<rect width="840" height="470" fill="{RED}"/>', speed_lines(170, 235, 150, 1000, 90, INK),
+    o = [f'<rect width="840" height="470" fill="{RED}"/>', f'<g class="spin">{speed_lines(170, 235, 150, 1000, 90, INK)}</g>',
          f'<path d="M352 0H840V470H318z" fill="{INK}"/>',
-         f'<g transform="rotate(-2.500 170 235)"><rect x="33" y="25" width="286" height="432" fill="{INK}" opacity=".5"/>'
+         f'<g class="swing"><rect x="33" y="25" width="286" height="432" fill="{INK}" opacity=".5"/>'
          f'<rect x="26" y="18" width="286" height="432" fill="#e8d3a3" stroke="{INK}" stroke-width="3"/>',
          rye("WANTED", 169, 78, 244), print_("hat", 46, 92, 246, 196), f'<rect x="46" y="92" width="246" height="196" fill="none" stroke="{INK}" stroke-width="5"/>',
          rye("DEAD OR DEBUGGING", 169, 317, 222), rye("VISHAL N", 169, 368, 226),
-         f'<path d="M46 382h246" stroke="{INK}" stroke-width="2"/>', comic(169, 424, f"{bounty:,}", 42, RED, "middle"), t(169, 442, "berries", 15, INK, "middle", True), "</g>"]
+         f'<path d="M46 382h246" stroke="{INK}" stroke-width="2"/>', f'<g class="pop">{comic(169, 424, f"{bounty:,}", 42, RED, "middle")}</g>', t(169, 442, "berries", 15, INK, "middle", True), "</g>"]
     for i, (kind, name, note) in enumerate(SHEET):
         y = 34 + i * 86
         o += [comic(382, y + 14, kind, 18, GOLD), comic(382, y + 42, name, 29), t(560, y + 14, "", 1), t(382, y + 64, note, 17, "#dccfb2")]
         if i:
             o.append(f'<path d="M382 {y-11}h424" stroke="{RED}" stroke-width="2"/>')
     return svg(840, 470, f"Wanted poster with a Kuniyoshi warrior raising a straw hat: Vishal N, dead or debugging, {bounty:,} berries. "
-               + " ".join(f"{k}: {n}. {d}" for k, n, d in SHEET), "".join(o))
+               + " ".join(f"{k}: {n}. {d}" for k, n, d in SHEET), "".join(o),
+               ".spin{animation:spin 70s linear infinite;transform-origin:170px 235px}@keyframes spin{to{transform:rotate(360deg)}}"
+               ".swing{transform:rotate(-2.5deg);transform-origin:169px 18px;animation:swing 4s ease-in-out infinite alternate}@keyframes swing{from{transform:rotate(-3.5deg)}to{transform:rotate(1.5deg)}}"
+               ".pop{transform-origin:169px 410px;animation:pop 2.4s ease-in-out infinite}@keyframes pop{0%,70%,100%{transform:scale(1)}82%{transform:scale(1.12)}}")
 
 
 # ----------------------------------------------------------------- stats
@@ -153,7 +158,7 @@ def stats(cal, repos, followers):
     for i, (d, c) in enumerate(cal):
         col, row = divmod(i + offset, 7)
         level = 0 if not c else 1 + sum(c > q for q in cuts)
-        o.append(f'<rect x="{28+col*14.8:.1f}" y="{182+row*14.8:.1f}" width="12" height="12" rx="2" fill="{HEAT[level]}"/>')
+        o.append(f'<rect class="d" style="animation-delay:{col*.09+row*.05-9:.2f}s" x="{28+col*14.8:.1f}" y="{182+row*14.8:.1f}" width="12" height="12" rx="2" fill="{HEAT[level]}"/>')
         if row == 0 and d.month != seen and d.day <= 7 and col < 51:
             o.append(t(f"{28+col*14.8:.1f}", 172, d.strftime("%b"), 14, MIST))
             seen = d.month
@@ -171,12 +176,14 @@ def stats(cal, repos, followers):
         o.append(comic(x, 354, head, 24))
         for i, (n, v) in enumerate(rows):
             y, w = 380 + i * 18, max(3, width * v / peak)
-            o.extend([t(x, y, n, 14, MIST), f'<rect x="{x+gutter}" y="{y-10}" width="{w:.0f}" height="10" rx="2" fill="{GOLD if v == peak else "#5f8ba3"}"/>',
+            o.extend([t(x, y, n, 14, MIST), f'<rect class="b" style="animation-delay:{i*.08:.2f}s" x="{x+gutter}" y="{y-10}" width="{w:.0f}" height="10" rx="2" fill="{GOLD if v == peak else "#5f8ba3"}"/>',
                       t(f"{x+gutter+w+8:.0f}", y, v, 14)])
     bars(28, f"I sail hardest on {full[week.most_common(1)[0][0]]}", [(names[i], week[i]) for i in range(7)], 44, 270)
     bars(436, "Main language, by repo", [(n.replace("Jupyter Notebook", "Jupyter"), v) for n, v in langs], 84, 240)
     alt = f"{total} contributions; " + "; ".join(f"{v} {l}" for v, l in tiles) + ". Languages by repo: " + ", ".join(f"{n} {v}" for n, v in langs)
-    return svg(840, 510, "GitHub stats: " + alt, "".join(o))
+    return svg(840, 510, "GitHub stats: " + alt, "".join(o),
+               ".d{animation:d 6s ease-in-out infinite}@keyframes d{0%,24%,100%{transform:none}12%{transform:translateY(-6px)}}"
+               ".b{animation:b 1.2s cubic-bezier(.2,.8,.3,1) both;transform-box:fill-box;transform-origin:left}@keyframes b{from{transform:scaleX(.05)}}")
 
 
 # --------------------------------------------------------- captain's log
@@ -197,22 +204,43 @@ def captains_log(commits):
     return svg(840, h, "Latest commits: " + "; ".join(escape(f"{r}: {m}") for _, r, m in rows), "".join(o))
 
 
-# ---------------------------------------------------------- project cards
-PROJECTS = [
-    ("pulse", "Pulse", ("Streaming pipeline for", "NSE stock market data"), "Kafka, PySpark", "card-wave"),
-    ("dataset-analyser", "Dataset Analyser", ("Quality checks, charts", "and a first model"), "Streamlit, scikit-learn", "card-globe"),
-    ("hepziba", "Hepziba", ("Chest clinic platform,", "from booking to bill"), "Node.js, PostgreSQL", "card-crew"),
-    ("studio-notebook", "Studio Notebook", ("Sketches and notes for", "people who design spaces"), "FastAPI, SQLAlchemy", "card-island"),
-    ("cnn", "Happy or Sad", ("My first CNN. It reads", "faces, sort of"), "TensorFlow, Keras", "card-face"),
-    ("normalization", "Same Text?", ("Do LLMs notice text", "stored differently?"), "PyTorch, Transformers", "card-script"),
+# ---------------------------------------------------------- training arc
+KANJI = [("\u6d77", "umi", "sea"), ("\u8239", "fune", "ship"), ("\u5922", "yume", "dream"), ("\u672c", "hon", "book")]
+QUESTS = [
+    ("Japanese", "One kanji at a time."),
+    ("Master\u2019s proposal", "Making models smaller, faster and easier to trust."),
+    ("Reading list", "Grows faster than I read."),
 ]
 
 
-def card(name, lines, stack, pic):
-    o = [f'<rect width="412" height="176" fill="{PAPER}"/>', print_(pic, 0, 0, 160, 176), f'<path d="M160 0h252v176H142z" fill="{PAPER}"/><path d="M161 0L143 176" stroke="{INK}" stroke-width="6"/>',
-         comic(176, 48, name, 32, RED), t(172, 78, lines[0], 17, INK), t(170, 100, lines[1], 17, INK),
-         f'<path d="M165 122H412V176H142z" fill="{INK}"/>', comic(172, 153, stack, 20, GOLD), frame(412, 176, 6)]
-    return svg(412, 176, f"{name}: {' '.join(lines)}. {stack}", "".join(o))
+def training():
+    n = len(KANJI)
+    css = (f".k{{opacity:0;transform-box:fill-box;transform-origin:center;animation:k {n*3}s infinite}}.k0{{opacity:1}}"
+           f"@keyframes k{{0%{{opacity:0;transform:scaleX(0)}}3%,{100/n-3:.0f}%{{opacity:1;transform:scaleX(1)}}{100/n:.0f}%{{opacity:0;transform:scaleX(0)}}100%{{opacity:0;transform:scaleX(0)}}}}"
+           ".up{animation:up 7s linear infinite}@keyframes up{0%{transform:translateY(60px);opacity:0}15%{opacity:.9}100%{transform:translateY(-420px);opacity:0}}"
+           ".zoom{animation:zoom 11s ease-in-out infinite alternate;transform-origin:200px 130px}@keyframes zoom{to{transform:scale(1.1)}}")
+    o = [f'<rect width="840" height="410" fill="{INK}"/><g class="zoom">{print_("diver", 0, 0, 360, 410)}</g>']
+    for i in range(12):  # bubbles
+        o.append(f'<circle class="up" style="animation-delay:-{i*1.7%7:.1f}s;animation-duration:{5+i%4}s" cx="{18+i*83%310}" cy="{400-i%3*20}" r="{3+i%4*2}" fill="none" stroke="{PAPER}" stroke-width="2.500"/>')
+    o += [f'<path d="M352 0H840V410H316z" fill="{INK}"/><path d="M352 0L316 410" stroke="{RED}" stroke-width="6"/>',
+          comic(386, 58, "Training arc", 44, GOLD),
+          f'<path d="M392 84h150l-6 226h-150z" fill="{PAPER}"/><path d="M392 84h150l-1 38h-150z" fill="{RED}"/><path d="M392 84h150l-1 38h-150z" fill="url(#dots)" opacity=".3"/>',
+          comic(466, 111, "Flashcard", 21, PAPER, "middle", 4)]
+    for i, (ch, romaji, meaning) in enumerate(KANJI):
+        o.append(f'<g class="k k{i}" style="animation-delay:{i*3-.5}s"><path transform="translate(409 236) scale(.11)" d="{LETTERS[ch][1]}" fill="{INK}"/>'
+                 + comic(464, 274, romaji, 24, RED, "middle") + t(463, 297, meaning, 17, INK, "middle", True) + "</g>")
+    o.append(t(386, 344, "Vishal vs kanji: the kanji are ahead.", 17, "#dccfb2"))
+    y = 112
+    for head, note in QUESTS:
+        o.append(comic(572, y, head, 27))
+        line, y = "", y + 24
+        for w in note.split() + [None]:
+            if w is None or len(line) + len(w) > 28:
+                o.append(t(572, y, line.strip(), 17, "#dccfb2"))
+                line, y = "", y + 21
+            line += f"{w} " if w else ""
+        y += 22
+    return svg(840, 376, "Training arc. " + " ".join(f"{h}: {n}" for h, n in QUESTS), "".join(o), css)
 
 
 # ---------------------------------------------------------------- voyage
@@ -237,9 +265,13 @@ def voyage():
             o.append(f'<circle cx="{x}" cy="{y}" r="{17 if when == "Now" else 12}" fill="{GOLD if when == "Now" else RED}" stroke="{INK}" stroke-width="5"/>')
         o += [f'<path d="M{x-76} 246h154l-4 104h-154z" fill="{INK}"/><path d="M{x} {y+20}V246" stroke="{INK}" stroke-width="4"/>',
               comic(x, 278, name, 23 if len(name) < 14 else 21, PAPER, "middle"), t(x, 303, role, 16, "#dccfb2", "middle"), comic(x, 334, when, 22, GOLD, "middle")]
+    o.append(f'<g class="boat"><path d="M-24 -4h48q-4 17 -13 17h-22q-9 0 -13 -17z" fill="{RED}" stroke="{INK}" stroke-width="3.500"/><path d="M0 -4V-44" stroke="{INK}" stroke-width="4"/>'
+             f'<path d="M-17 -40h34q6 14 0 28h-34q6 -14 0 -28z" fill="{PAPER}" stroke="{INK}" stroke-width="3.500"/><path d="M-9 -23q0 -10 9 -10t9 10z" fill="{GOLD}" stroke="{INK}" stroke-width="2"/><path d="M-14 -22h28" stroke="{INK}" stroke-width="3.500"/></g>')
     o.append(frame(840, 398))
     return svg(840, 398, "A chart over Hiroshige's whirlpools: " + "; ".join(", ".join(s) for s in STOPS), "".join(o),
-               ".r{animation:r 1.6s linear infinite}@keyframes r{to{stroke-dashoffset:-28}}")
+               ".r{animation:r 1.6s linear infinite}@keyframes r{to{stroke-dashoffset:-28}}"
+               f".boat{{offset-path:path('{route}');offset-rotate:0deg;offset-distance:72%;animation:boat 16s ease-in-out infinite}}"
+               "@keyframes boat{0%{offset-distance:0%;opacity:0}4%{opacity:1}88%{offset-distance:100%;opacity:1}94%,100%{offset-distance:100%;opacity:0}}")
 
 
 # ---------------------------------------------------------------- skills
@@ -256,9 +288,10 @@ def skills():
     for i, (head, items) in enumerate(SKILLS):  # slanted manga panels
         x, fill = 12 + i * 205, (RED, NAVY)[i % 2]
         o.append(f'<path d="M{x+10} 8h194l-10 198h-194z" fill="{PAPER}"/><path d="M{x+10} 8h194l-2.600 50h-194z" fill="{fill}"/><path d="M{x+10} 8h194l-2.600 50h-194z" fill="url(#dots)" opacity=".3"/>')
-        o.append(comic(x + 105, 43, head, 27, PAPER, "middle", 5))
+        o.append(f'<path class="glint" style="animation-delay:{i*.35:.2f}s" d="M-70 8h34l-10 198h-34z" fill="{GOLD}" opacity=".4"/>' + comic(x + 105, 43, head, 27, PAPER, "middle", 5))
         o += [t(x + 101, 91 + j * 30, s, 18, INK, "middle", True) for j, s in enumerate(items)]
-    return svg(840, 214, "Skills. " + ". ".join(f"{h}: {', '.join(i)}" for h, i in SKILLS), "".join(o))
+    return svg(840, 214, "Skills. " + ". ".join(f"{h}: {', '.join(i)}" for h, i in SKILLS), "".join(o),
+               ".glint{animation:glint 7s ease-in infinite}@keyframes glint{0%,55%{transform:none}85%,100%{transform:translateX(960px)}}")
 
 
 # ----------------------------------------------------------------- quote
@@ -266,13 +299,18 @@ def quote():
     o = [print_("sage", 0, 0, 840, 300), f'<linearGradient id="g"><stop offset=".3" stop-color="{INK}" stop-opacity=".82"/><stop offset=".62" stop-color="{INK}" stop-opacity="0"/></linearGradient>'
          f'<rect width="840" height="300" fill="url(#g)"/>', comic(40, 128, "He who has a why to live", 43, PAPER, outline=7),
          comic(40, 178, "can bear almost any how.", 43, PAPER, outline=7), comic(40, 222, "Friedrich Nietzsche", 25, GOLD, outline=5), frame(840, 300)]
-    return svg(840, 300, "He who has a why to live can bear almost any how. Friedrich Nietzsche", "".join(o))
+    for i in range(14):
+        o.append(f'<path class="star" style="animation-delay:-{i*.7:.1f}s" transform="translate({30+i*191%520} {22+i*47%62})" d="M0 -6l1.600 4.400l4.400 1.600l-4.400 1.600l-1.600 4.400l-1.600 -4.400l-4.400 -1.600l4.400 -1.600z" fill="{GOLD}"/>')
+    for i in range(16):
+        o.append(f'<g class="fall" style="animation-delay:-{i*1.3:.1f}s;animation-duration:{9+i%5*2}s"><path transform="translate({40+i*127%980} -20) rotate({i*50})" d="M0 0q9 -11 17 0q-8 9 -17 0z" fill="{RED if i % 3 else GOLD}"/></g>')
+    return svg(840, 300, "He who has a why to live can bear almost any how. Friedrich Nietzsche", "".join(o),
+               ".star{animation:star 3.5s ease-in-out infinite}@keyframes star{0%,100%{opacity:.15}50%{opacity:1}}"
+               ".fall{animation:fall 11s linear infinite}@keyframes fall{to{transform:translate(-220px,350px)}}")
 
 
 def build(out, cal, repos, followers, commits, bounty):
-    (out / "projects").mkdir(parents=True, exist_ok=True)
+    out.mkdir(exist_ok=True)
     images = {"hero": hero(), "wanted": wanted(bounty), "stats": stats(cal, repos, followers), "log": captains_log(commits),
-              "voyage": voyage(), "skills": skills(), "quote": quote()}
-    images |= {f"projects/{slug}": card(*rest) for slug, *rest in PROJECTS}
+              "voyage": voyage(), "training": training(), "skills": skills(), "quote": quote()}
     for name, image in images.items():
         (out / f"{name}.svg").write_text(image, encoding="utf-8")

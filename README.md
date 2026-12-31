@@ -13,17 +13,6 @@ Final-year B.Tech student with honors in Data Centred Technologies and Cloud Com
 
 <img src="assets/wanted.svg" width="100%" alt="Wanted poster and character sheet. Devil Fruit: Data-Data Fruit. Observation Haki: machine learning. Armament Haki: data pipelines. Conqueror's Haki: public speaking at Toastmasters. Weakness: kanji and books.">
 
-### Bounties collected
-
-<p align="center">
-  <a href="https://github.com/Vishal-46/Pulse"><img src="assets/projects/pulse.svg" width="49%" alt="Pulse: streaming pipeline for NSE stock market data, built with Kafka and PySpark"></a>
-  <a href="https://github.com/Vishal-46/Dataset-analyser"><img src="assets/projects/dataset-analyser.svg" width="49%" alt="Dataset Analyser: quality checks, charts and a first model, built with Streamlit and scikit-learn"></a>
-  <a href="https://github.com/Vishal-46/HEPZIBA"><img src="assets/projects/hepziba.svg" width="49%" alt="Hepziba: chest clinic platform, built with Node.js and PostgreSQL"></a>
-  <a href="https://github.com/Vishal-46/StudioNotebook"><img src="assets/projects/studio-notebook.svg" width="49%" alt="Studio Notebook: sketches and notes for people who design spaces, built with FastAPI and SQLAlchemy"></a>
-  <a href="https://github.com/Vishal-46/CNN"><img src="assets/projects/cnn.svg" width="49%" alt="Happy or Sad: my first CNN, built with TensorFlow and Keras"></a>
-  <a href="https://github.com/Vishal-46/Normalization-on-LLMs"><img src="assets/projects/normalization.svg" width="49%" alt="Same Text?: do LLMs notice when the same text is stored differently? Built with PyTorch and Transformers"></a>
-</p>
-
 ### A year at sea
 
 <img src="assets/stats.svg" width="100%" alt="My GitHub stats for the last 12 months: contributions, streaks, a square for every day, busiest weekdays and main languages. Rebuilt daily.">
@@ -46,6 +35,10 @@ Final-year B.Tech student with honors in Data Centred Technologies and Cloud Com
 - **The side quest.** I make 3D scenes in Blender.
 
 </details>
+
+### Training arc
+
+<img src="assets/training.svg" width="100%" alt="A tattooed swordsman holding a blade in his teeth. Training in Japanese, one kanji at a time; a master's proposal on making models smaller, faster and easier to trust; and a reading list that grows faster than I read.">
 
 ### In the hold
 
