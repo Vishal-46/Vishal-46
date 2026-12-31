@@ -1,8 +1,8 @@
-"""Draw the wanted poster at the top of the profile README.
+"""Draw the images for the profile README. Static ones live in art.py.
 
 The bounty is real: contributions in the last 12 months x 10,000 berries.
 
-    python scripts/build.py              # writes assets/wanted.svg
+    python scripts/build.py              # writes assets/**/*.svg
 
 With GITHUB_TOKEN set the count comes from the GitHub API, otherwise from
 the public contributions page.
@@ -13,6 +13,8 @@ import os
 import re
 import urllib.request
 from pathlib import Path
+
+import art
 
 USER = "Vishal-46"
 BERRIES_PER_CONTRIBUTION = 10_000
@@ -65,7 +67,7 @@ def poster(bounty):
 </g>
 <rect x="36" y="36" width="292" height="248" fill="none" stroke="#4a3322" stroke-width="3"/>
 <g fill="#4a3322" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'Liberation Serif', serif" font-weight="700">
-  <text x="578" y="104" font-size="76" textLength="420" lengthAdjust="spacingAndGlyphs">WANTED</text>
+  <text x="578" y="104" font-size="92" textLength="420" lengthAdjust="spacingAndGlyphs">WANTED</text>
   <text x="578" y="142" font-size="20" textLength="250">DEAD OR DEBUGGING</text>
   <text x="578" y="208" font-size="50" textLength="270">VISHAL N</text>
   <path d="M368 230h420" stroke="#4a3322" stroke-width="2"/>
@@ -77,9 +79,9 @@ def poster(bounty):
 
 def main():
     count = fetch_contributions()
-    OUT.parent.mkdir(exist_ok=True)
+    art.build(OUT.parent)
     OUT.write_text(poster(count * BERRIES_PER_CONTRIBUTION), encoding="utf-8")
-    print(f"{count} contributions, wrote {OUT.name}")
+    print(f"{count} contributions, images written")
 
 
 if __name__ == "__main__":

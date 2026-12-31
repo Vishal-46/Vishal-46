@@ -9,33 +9,35 @@
   <a href="https://x.com/Vishal2446">X</a>
 </p>
 
-I'm Vishal, a final-year B.Tech student in AI & Data Science, with honors in Data Centred Technologies and Cloud Computing.
+I'm Vishal, a final-year B.Tech student in AI & Data Science, with honors in Data Centred Technologies and Cloud Computing. I turn data into dashboards and models, then stress-test language models to see where they break.
 
-I turn data into dashboards and models, then stress-test language models to see where they break. Luffy wants to be King of the Pirates. I'd settle for a clean evaluation set.
+### The voyage
 
-### Current voyage
+<img src="assets/voyage.svg" width="100%" alt="Sea chart of my experience: StudAI, UI/UX and AI intern, 2025. Toastmasters, VP Education, 2025 to 2026. Scopio, co-founder and COO, 2025 to 2026. Now: LLM research on NFC vs NFD. Next: master's research proposal.">
 
-- **Unicode in LLMs.** が can be stored whole (NFC) or in parts (NFD). You can't see the difference, but a model might. I'm testing standard and byte-level LLMs on Tamil and Japanese. Not published yet.
-- **Model optimization and evaluation.** What I'm reading and researching now, while I prepare a research proposal for my master's thesis.
-- **Japanese.** Still learning. The kanji are winning.
+- **Researching:** whether LLMs treat が the same when it's stored whole (NFC) or in parts (NFD). I'm testing standard and byte-level models on Tamil and Japanese. Not published yet.
+- **Studying:** model optimization and evaluation, for my master's proposal. Also Japanese, where the kanji are winning.
+- **Scopio:** I ran operations for a team of 10 and built the backend too. Small ships don't have spare crew. We closed in 2026.
 
-### Treasure so far
+### Bounties collected
 
-- [**Pulse**](https://github.com/Vishal-46/Pulse): a stock market pipeline with Kafka and PySpark. Bad data gets quarantined, not promoted.
-- [**YouTube Tutor**](https://github.com/Vishal-46/Gen_AI): a small RAG app that answers questions about a video, using LangChain and FAISS.
-- [**Dataset Analyser**](https://github.com/Vishal-46/Dataset-analyser): upload a dataset, get quality checks, charts and a first model.
-- [**Hepziba**](https://github.com/Vishal-46/HEPZIBA): a chest clinic platform, built with a teammate. I did the core backend and the patient app.
-- [**CNN**](https://github.com/Vishal-46/CNN): my first neural network. It tells happy faces from sad ones.
+<p align="center">
+  <a href="https://github.com/Vishal-46/Pulse"><img src="assets/projects/pulse.svg" width="49%" alt="Pulse: streaming pipeline for NSE stock market data, built with Kafka and PySpark"></a>
+  <a href="https://github.com/Vishal-46/Gen_AI"><img src="assets/projects/youtube-tutor.svg" width="49%" alt="YouTube Tutor: RAG app that answers questions about a video, built with LangChain and FAISS"></a>
+  <a href="https://github.com/Vishal-46/Dataset-analyser"><img src="assets/projects/dataset-analyser.svg" width="49%" alt="Dataset Analyser: quality checks, charts and a first model, built with Streamlit and scikit-learn"></a>
+  <a href="https://github.com/Vishal-46/HEPZIBA"><img src="assets/projects/hepziba.svg" width="49%" alt="Hepziba: chest clinic platform, built with Node.js and PostgreSQL"></a>
+  <a href="https://github.com/Vishal-46/CNN"><img src="assets/projects/cnn.svg" width="49%" alt="Happy or Sad: my first CNN, an image classifier built with TensorFlow and Keras"></a>
+  <a href="https://github.com/Vishal-46/StudioNotebook"><img src="assets/projects/studio-notebook.svg" width="49%" alt="Studio Notebook: sketches and notes for people who design spaces, built with FastAPI and SQLAlchemy"></a>
+</p>
 
-### Past crews
+### In the hold
 
-- **Scopio**, co-founder and COO. I ran operations for a team of 10 and built the backend too, because small ships don't have spare crew. We closed in 2026.
-- **Toastmasters**, VP Education and Treasurer. I guarded the treasure and learned to speak without a keyboard.
+<img src="assets/skills.svg" width="100%" alt="Skills. LLMs: evaluation, RAG, fine-tuning, LangChain. Machine learning: PyTorch, TensorFlow, scikit-learn, neural networks. Data: Python, SQL, PySpark, Kafka, Pandas, Plotly, Power BI. Backend: FastAPI, Node.js, PostgreSQL, Docker.">
 
 ### Off duty
 
-Usually reading. Nietzsche is the favourite:
+Usually reading, and usually Nietzsche.
 
-> He who has a why to live can bear almost any how.
+<img src="assets/quote.svg" width="100%" alt="He who has a why to live can bear almost any how. Friedrich Nietzsche">
 
-<sub>The bounty is real: my GitHub contributions from the last 12 months × 10,000 berries, <a href="scripts/build.py">recounted every morning</a>.</sub>
+<sub>The bounty on the poster is real: my GitHub contributions from the last 12 months × 10,000 berries, <a href="scripts/build.py">recounted every morning</a>.</sub>
