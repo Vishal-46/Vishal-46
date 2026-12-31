@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" role="img" aria-labelledby="t">
-<title id="t">Wanted poster: Vishal N, dead or debugging, bounty 3,750,000 berries</title>
+<title id="t">Wanted poster: Vishal N, dead or debugging, bounty 3,760,000 berries</title>
 <defs><clipPath id="photo"><rect x="36" y="36" width="292" height="248"/></clipPath></defs>
 <rect width="840" height="320" rx="4" fill="#efe1c3"/>
 <rect x="14" y="14" width="812" height="292" fill="none" stroke="#4a3322" stroke-width="2"/>
@@ -21,6 +21,6 @@
   <text x="578" y="142" font-size="20" textLength="250">DEAD OR DEBUGGING</text>
   <text x="578" y="208" font-size="50" textLength="270">VISHAL N</text>
   <path d="M368 230h420" stroke="#4a3322" stroke-width="2"/>
-  <text x="578" y="272" font-size="32">3,750,000 berries</text>
+  <text x="578" y="272" font-size="32">3,760,000 berries</text>
 </g>
 </svg>
