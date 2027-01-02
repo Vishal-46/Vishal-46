@@ -11,7 +11,7 @@ Final-year B.Tech student with honors in Data Centred Technologies and Cloud Com
 
 ### Know your pirate
 
-<img src="assets/wanted.svg" width="100%" alt="Wanted poster and character sheet. Devil Fruit: Data-Data Fruit. Observation Haki: machine learning. Armament Haki: data pipelines. Conqueror's Haki: public speaking at Toastmasters. Weakness: kanji and books.">
+<img src="assets/wanted.svg" width="100%" alt="Wanted poster and character sheet. Devil Fruit: Data-Data Fruit. Observation Haki: machine learning. Armament Haki: data pipelines. Conqueror's Haki: public speaking at Toastmasters. Nightmare: kanji and books.">
 
 ### A year at sea
 
