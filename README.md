@@ -7,7 +7,7 @@
   <a href="https://x.com/Vishal2446">X</a>
 </p>
 
-Final-year B.Tech student with honors in Data Centred Technologies and Cloud Computing. I build data pipelines and dashboards, train models, and stress-test the ones that talk back. My hometown is where three seas meet, so the pirate thing was never really a choice.
+Final-year B.Tech student with honors in Data Centred Technologies and Cloud Computing. I build data pipelines and dashboards, train models, and stress-test the ones that talk back. Love to research and experiment new stuffs more than building.
 
 ### Know your pirate
 
@@ -27,7 +27,7 @@ Final-year B.Tech student with honors in Data Centred Technologies and Cloud Com
 <summary><b>Open the treasure chest</b></summary>
 <br>
 
-- **The ship that sailed and docked.** At Scopio, our EdTech startup, I ran operations for a team of 10 and built the backend and database. We reached 350 students and institutions before closing in 2026.
+- **The ship that sailed and docked.** Scopio, our EdTech startup, I ran operations for a team of 10 and built the backend and database. We reached 350 students and institutions before closing in 2026.
 - **The bin that sorts your trash.** Our team built a sensor-based waste bin with Arduino for the Smart India Hackathon and won a seed grant from the college.
 - **The crew I look after.** I'm IT lead at Byte-Bash-Blitz, a student tech community of 54.
 - **The treasure I guarded.** I was Treasurer at Toastmasters while also being VP Education. All the gold was accounted for.
@@ -49,5 +49,3 @@ Final-year B.Tech student with honors in Data Centred Technologies and Cloud Com
 Usually reading, and usually Nietzsche.
 
 <img src="assets/quote.svg" width="100%" alt="He who has a why to live can bear almost any how. Friedrich Nietzsche">
-
-<sub>Artwork: public-domain woodblock prints by Utagawa Kuniyoshi and Utagawa Hiroshige, because Wano got it right. Stats and log are live and refresh every morning, <a href="scripts/">drawn by scripts in this repo</a>. The bounty is my last 12 months of contributions × 10,000 berries.</sub>
